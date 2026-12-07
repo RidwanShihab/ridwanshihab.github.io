@@ -457,7 +457,163 @@
         transition: none !important;
       }
     }
+    
+    /* ==========================================
+       FIX: RESUMO TEMPLATE LAYOUT CONFLICTS
+       ========================================== */
+    
+    /* Ensure section containers use full width */
+    .resumo_fn_page .research-section .container {
+        display: block !important;
+        box-sizing: border-box;
+    }
+    
+    .resumo_fn_page .research-section .roww {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        float: none !important;
+        box-sizing: border-box;
+    }
+    
+    /* Fix section headings and floating elements */
+    .resumo_fn_page .research-section .resumo_fn_main_title {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        float: none !important;
+        clear: both !important;
+        margin-bottom: 25px !important;
+        box-sizing: border-box;
+    }
+    
+    /* Fix all direct section content */
+    .resumo_fn_page .research-section .roww > * {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        float: none !important;
+        box-sizing: border-box;
+    }
+    
+    /* Fix research and project grids */
+    .research-grid,
+    .project-grid,
+    .conference-gallery {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 20px !important;
+        clear: both !important;
+        float: none !important;
+        box-sizing: border-box;
+    }
+    
+    /* Fix individual cards */
+    .research-card,
+    .project-card,
+    .gallery-item {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        float: none !important;
+        box-sizing: border-box;
+    }
+    
+    /* Fix abnormal letter-by-letter text wrapping */
+    .research-card h3,
+    .research-card p,
+    .project-card h3,
+    .project-card p,
+    .news-item span,
+    .publication h3,
+    .publication p {
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+        white-space: normal !important;
+    }
+    
+    /* Fix Recent News */
+    .news-list {
+        display: block !important;
+        width: 100% !important;
+        float: none !important;
+        clear: both !important;
+    }
+    
+    .news-item {
+        display: grid !important;
+        grid-template-columns: 110px minmax(0, 1fr) !important;
+        width: 100% !important;
+        gap: 18px !important;
+        box-sizing: border-box;
+    }
+    
+    .news-item > span {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+    
+    /* Fix publication and experience sections */
+    .publication,
+    .experience-item,
+    .skill-category,
+    .featured-photo,
+    .archive {
+        display: block !important;
+        width: 100% !important;
+        float: none !important;
+        clear: both !important;
+        box-sizing: border-box;
+    }
+    
+    /* Fix profile sidebar availability text */
+    .resumo_fn_right .right_bottom a .text {
+        white-space: normal !important;
+        text-overflow: unset !important;
+        overflow: visible !important;
+        line-height: 1.6 !important;
+    }
+    
+    /* Improve section spacing */
+    .resumo_fn_page .research-section {
+        padding-top: 55px !important;
+        padding-bottom: 55px !important;
+    }
+    
+    /* Responsive layout */
+    @media (max-width: 1100px) {
+        .research-grid,
+        .project-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+    
+    @media (max-width: 600px) {
+        .research-grid,
+        .project-grid,
+        .conference-gallery {
+            grid-template-columns: 1fr !important;
+        }
+    
+        .news-item {
+            grid-template-columns: 1fr !important;
+            gap: 5px !important;
+        }
+    
+        .resumo_fn_page .research-section {
+            padding-top: 35px !important;
+            padding-bottom: 35px !important;
+        }
+    }
+    
+    /* END OF LAYOUT FIX */
 
+
+    
   </style>
 
 </head>
